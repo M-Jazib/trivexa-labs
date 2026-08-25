@@ -8,7 +8,7 @@ export const config = {
   linkedin: "https://linkedin.com/company/trivexalabs",
   whatsapp: "https://wa.me/1234567890",
   
-  backendApiUrl: import.meta.env.VITE_BACKEND_API_URL || "http://127.0.0.1:8000/api",
+  backendApiUrl: import.meta.env.VITE_BACKEND_API_URL || "https://trivexa-labs.onrender.com/api",
   n8nWebhookUrl: import.meta.env.VITE_N8N_WEBHOOK_URL || "https://your-n8n-instance.webhook.url",
   
   social: {

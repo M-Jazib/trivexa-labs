@@ -37,3 +37,9 @@ yarn-error.log*
 
 # Static files collected
 collected_static/
+
+# Virtual Environment
+venv/
+env/
+ENV/
+.venv/
