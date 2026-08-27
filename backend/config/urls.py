@@ -8,7 +8,8 @@ urlpatterns = [
     path('api/', include('contact.urls')),
     path('api/projects/', include('projects.urls')),
     path('api/blog/', include('blog.urls')),
-    path('api/n8n/', include('n8n_demo.urls')),
+    #path('api/n8n/', include('n8n_demo.urls')),
+    path('api/n8n-demos/', include('n8n_demo.urls')),
 ]
 
 if settings.DEBUG:
