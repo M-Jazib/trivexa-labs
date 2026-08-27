@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { ArrowLeft, Play, Zap, Download, Copy, Check } from 'lucide-react'
+import { config } from '../config' 
 
-const API_URL = 'http://127.0.0.1:8000/api/n8n'
+const API_URL = `${config.backendApiUrl}/n8n-demos/`
 
 export default function N8nDemoDetail() {
   const { slug } = useParams()

@@ -2,8 +2,9 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { Calendar, User, ArrowRight, Tag } from 'lucide-react'
 import SectionHeading from '../components/SectionHeading'
+import { config } from '../config' 
 
-const API_URL = 'http://127.0.0.1:8000/api/blog'
+const API_URL = `${config.backendApiUrl}/n8n-demos/`
 
 export default function Blog() {
   const [posts, setPosts] = useState([])
