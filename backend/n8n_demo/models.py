@@ -6,7 +6,7 @@ class N8nWorkflow(models.Model):
     title = models.CharField(max_length=255)
     description = models.TextField()
     workflow_json = models.JSONField(help_text='Paste n8n workflow JSON here')
-    screenshot = models.ImageField(upload_to='n8n/', blank=True, null=True)
+    screenshot = models.URLField(blank=True, help_text="Paste image URL (e.g., https://images.unsplash.com/...)")
     demo_video = models.URLField(blank=True, help_text='Loom/YouTube video URL')
     technologies = models.JSONField(default=list, blank=True)
     steps = models.JSONField(default=list, blank=True)
