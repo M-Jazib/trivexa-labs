@@ -1,8 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { Play, Zap, ArrowRight } from 'lucide-react'
-import SectionHeading from '../components/SectionHeading'
-import { config } from '../config'  // 👈 IMPORTANT - config import karo
+import { config } from '../config'
 
 export default function N8nDemos() {
   const [workflows, setWorkflows] = useState([])
@@ -10,10 +9,7 @@ export default function N8nDemos() {
   const [error, setError] = useState(null)
 
   useEffect(() => {
-    // 👇 YAHAN FIX - config.backendApiUrl use karo
     const API_URL = `${config.backendApiUrl}/n8n-demos/`
-    
-    console.log('Fetching from:', API_URL) // Debug ke liye
     
     fetch(API_URL)
       .then(res => {
@@ -23,12 +19,12 @@ export default function N8nDemos() {
         return res.json()
       })
       .then(data => {
-        console.log('Data received:', data) // Debug ke liye
+        console.log('Data:', data) // Debug
         setWorkflows(data)
         setLoading(false)
       })
       .catch(err => {
-        console.error('Fetch error:', err)
+        console.error('Error:', err)
         setError(err.message)
         setLoading(false)
       })
@@ -71,9 +67,7 @@ export default function N8nDemos() {
           {workflows.length === 0 ? (
             <div className="text-center text-[var(--color-text-muted)] py-20">
               <p className="text-xl">No n8n demos available yet.</p>
-              <p className="text-sm mt-2">Add one from the admin panel: <br />
-                <span className="text-[var(--color-primary-light)]">https://trivexa-labs.onrender.com/admin/n8n_demo/n8ndemo/</span>
-              </p>
+              <p className="text-sm mt-2">Add one from the admin panel</p>
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -86,9 +80,13 @@ export default function N8nDemos() {
                   <div className="aspect-video bg-[var(--color-dark)] relative overflow-hidden">
                     {wf.screenshot ? (
                       <img 
-                        src={wf.screenshot} 
+                        src={`${config.backendApiUrl}${wf.screenshot}`} 
                         alt={wf.title} 
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                        onError={(e) => {
+                          console.log('Image failed to load:', wf.screenshot)
+                          e.target.style.display = 'none'
+                        }}
                       />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center">
